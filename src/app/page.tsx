@@ -17,6 +17,10 @@ import {
   Check,
 } from "lucide-react";
 import { useRef, useState, useEffect, useMemo } from "react";
+import { TextScramble } from "@/components/ui/TextScramble";
+import { MagneticButton } from "@/components/ui/MagneticButton";
+import { HeroTerminal } from "@/components/ui/HeroTerminal";
+import { InteractiveGrid } from "@/components/ui/InteractiveGrid";
 
 // ─────────────────────────────────────────────────────────────
 // SEEDED RANDOM GENERATOR FOR CONSISTENT PARTICLES
@@ -96,8 +100,8 @@ function SpotlightCard({
     // 3D Tilt calculation
     const centerX = rect.width / 2;
     const centerY = rect.height / 2;
-    const tiltX = (y - centerY) / 20;
-    const tiltY = (centerX - x) / 20;
+    const tiltX = (y - centerY) / 10;
+    const tiltY = (centerX - x) / 10;
     setTilt({ x: tiltX, y: tiltY });
   };
 
@@ -288,9 +292,12 @@ export default function LandingPage() {
         <div className="aurora-blob aurora-2" />
         <div className="aurora-blob aurora-3" />
 
+        {/* Interactive Grid */}
+        <InteractiveGrid />
+
         {/* Grid overlay */}
         <div
-          className="absolute inset-0 opacity-[0.03]"
+          className="absolute inset-0 opacity-[0.03] pointer-events-none"
           style={{
             backgroundImage: `linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px),
                               linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)`,
@@ -299,7 +306,7 @@ export default function LandingPage() {
         />
 
         {/* Floating particles */}
-        <Particles quantity={50} />
+        <Particles quantity={30} />
 
         {/* Noise overlay texture */}
         <div className="noise-overlay" />
@@ -375,14 +382,14 @@ export default function LandingPage() {
             variants={fadeInUp}
             className="text-6xl font-black tracking-tighter md:text-8xl lg:text-9xl"
           >
-            <motion.span
+            <motion.div
               className="block text-text-titanium"
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
             >
-              BUILD YOUR
-            </motion.span>
+              <TextScramble>BUILD YOUR</TextScramble>
+            </motion.div>
             <motion.span
               className="relative inline-block"
               initial={{ opacity: 0, y: 40, scale: 0.9 }}
@@ -412,17 +419,30 @@ export default function LandingPage() {
           {/* CTA Buttons */}
           <motion.div
             variants={fadeInUp}
-            className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row"
+            className="mt-12 flex flex-col items-center justify-center gap-6 sm:flex-row"
           >
-            <ShimmerButton>
-              Explore Ecosystem <ArrowRight className="h-5 w-5" />
-            </ShimmerButton>
-            <button className="group flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-8 py-4 text-lg font-semibold backdrop-blur-sm transition-all duration-300 hover:bg-white/10 hover:border-white/20">
-              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 transition-colors group-hover:bg-gang-cyan/20">
-                <Play className="h-4 w-4 text-gang-cyan" />
-              </div>
-              Watch Demo
-            </button>
+            <MagneticButton>
+              <ShimmerButton>
+                Explore Ecosystem <ArrowRight className="h-5 w-5" />
+              </ShimmerButton>
+            </MagneticButton>
+
+            <MagneticButton>
+              <button className="group flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-8 py-4 text-lg font-semibold backdrop-blur-sm transition-all duration-300 hover:bg-white/10 hover:border-white/20">
+                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 transition-colors group-hover:bg-gang-cyan/20">
+                  <Play className="h-4 w-4 text-gang-cyan" />
+                </div>
+                Watch Demo
+              </button>
+            </MagneticButton>
+          </motion.div>
+
+          {/* Terminal Demo */}
+          <motion.div
+            variants={fadeInUp}
+            className="mt-16 flex justify-center"
+          >
+            <HeroTerminal />
           </motion.div>
 
           {/* Features list */}
